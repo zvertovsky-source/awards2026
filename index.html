@@ -3,14 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Премия друзей — тема «Сцена»</title>
-  <meta name="robots" content="noindex">
-  <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#1c0306">
+  <title>Премия друзей</title>
+  <meta name="description" content="Шуточная ежегодная премия среди друзей. Голосуйте анонимно.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/theme.css">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Unbounded:wght@700;900&display=swap&subset=cyrillic" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
   <header class="topbar">
@@ -25,7 +23,7 @@
   <dialog id="codeDialog" aria-labelledby="codeTitle">
     <form id="codeForm">
       <h2 id="codeTitle">Ваш код участника</h2>
-      <p>Код вам выдал организатор. Он нужен, чтобы никто не голосовал дважды.</p>
+      <p>Код вам выдал организатор. Он одноразовый для каждой номинации и нужен, чтобы никто не голосовал дважды.</p>
       <input id="codeInput" type="text" inputmode="text" autocomplete="off" autocapitalize="characters"
              spellcheck="false" maxlength="14" placeholder="XXXXX-XXXXX" required aria-label="Код участника">
       <div class="actions">
@@ -36,9 +34,9 @@
   </dialog>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-  <script src="../js/config.js"></script>
-  <script src="../js/db.js"></script>
-  <script src="../js/utils.js"></script>
-  <script src="../js/app.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>
