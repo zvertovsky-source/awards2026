@@ -3,29 +3,70 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Премия друзей</title>
-  <meta name="description" content="Шуточная ежегодная премия среди друзей. Голосуйте анонимно.">
+  <title>Премия друзей: тема «Кристаллы»</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#050505">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Unbounded:wght@700;900&display=swap&subset=cyrillic" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Forum&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/theme.css">
+  <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
+  <!-- Многослойный мир: свечение горизонта, парящие острова, кристаллы. Слои двигаются с разной скоростью (parallax). -->
+  <div class="world" aria-hidden="true">
+    <div class="layer" data-speed="0"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <radialGradient id="hz" cx="50%" cy="100%" r="65%"><stop offset="0" stop-color="#F47728" stop-opacity=".75"/><stop offset=".35" stop-color="#A91D13" stop-opacity=".35"/><stop offset="1" stop-color="#050505" stop-opacity="0"/></radialGradient>
+        <linearGradient id="cA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB45A"/><stop offset=".45" stop-color="#E53B1E"/><stop offset="1" stop-color="#5a0d08"/></linearGradient>
+        <linearGradient id="cB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E53B1E"/><stop offset=".6" stop-color="#A91D13"/><stop offset="1" stop-color="#2a0705"/></linearGradient>
+        <symbol id="cr" viewBox="0 0 100 200">
+          <polygon points="50,0 22,52 30,200 50,200" fill="url(#cB)"/>
+          <polygon points="50,0 78,48 70,200 50,200" fill="url(#cA)"/>
+          <polygon points="22,52 50,0 78,48 50,66" fill="#FFC27A" opacity=".8"/>
+          <polygon points="50,66 78,48 70,200 50,200" fill="#000" opacity=".22"/>
+          <polygon points="50,0 56,60 50,200 44,60" fill="#fff" opacity=".12"/>
+        </symbol>
+      </defs>
+      <rect width="1600" height="900" fill="#050505"/><rect width="1600" height="900" fill="url(#hz)"/>
+    </svg></div>
+    <div class="layer" data-speed=".22"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">
+      <g class="fl"><path d="M0 330 L250 310 L330 380 L250 520 L170 640 L120 520 L0 450Z" fill="#14100d"/><path d="M0 330 L250 310 L290 350 L0 372Z" fill="#2d3a1b"/><use href="#cr" x="150" y="170" width="70" height="150" transform="rotate(-8 185 320)"/><use href="#cr" x="60" y="240" width="46" height="100"/></g>
+      <g class="fl b" transform="translate(1600 0) scale(-1 1)"><path d="M0 560 L230 540 L310 600 L240 720 L170 820 L110 720 L0 650Z" fill="#14100d"/><path d="M0 560 L230 540 L270 575 L0 592Z" fill="#2d3a1b"/><use href="#cr" x="120" y="410" width="60" height="135"/></g>
+    </svg></div>
+    <div class="layer" data-speed=".85"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">
+      <ellipse class="gl" cx="800" cy="900" rx="520" ry="200" fill="#F47728" opacity=".35"/>
+      <use href="#cr" x="410" y="520" width="110" height="340" transform="rotate(-28 465 690)"/>
+      <use href="#cr" x="1080" y="540" width="120" height="360" transform="rotate(26 1140 720)"/>
+      <use href="#cr" x="540" y="400" width="150" height="500" transform="rotate(-13 615 650)"/>
+      <use href="#cr" x="890" y="390" width="160" height="520" transform="rotate(12 970 650)"/>
+      <use href="#cr" x="690" y="300" width="220" height="620"/>
+      <g fill="#FF9B38"><circle class="em" cx="520" cy="330" r="2.5"/><circle class="em d" cx="1090" cy="380" r="2"/><circle class="em" cx="780" cy="240" r="3"/><circle class="em d" cx="300" cy="500" r="2"/><circle class="em" cx="1300" cy="470" r="2.5"/></g>
+    </svg></div>
+  </div>
+
   <header class="topbar">
+    <nav class="l" aria-label="Разделы"><a href="#/">Номинации</a><a href="#/results">Победители</a></nav>
     <a id="brand" class="brand" href="#/">Премия друзей</a>
-    <nav id="nav" aria-label="Основная навигация"></nav>
+    <nav id="nav" class="r" aria-label="Основная навигация"></nav>
   </header>
 
   <main id="app"></main>
 
+  <section class="ticket-sec">
+    <h2>Подводим итоги</h2>
+    <p>Когда голосование закончится, здесь откроется список победителей в каждой номинации.</p>
+    <div class="tw"><a class="ticket" href="#/results"><span><b>Golden Ticket</b><small>Главный приз вечера</small></span></a></div>
+  </section>
+
   <footer class="footer">Голосование анонимно: выбор не связан с вашим кодом.</footer>
+  <a class="cta" href="#/">Голосовать</a>
 
   <dialog id="codeDialog" aria-labelledby="codeTitle">
     <form id="codeForm">
-      <h2 id="codeTitle">Ваш код участника</h2>
-      <p>Код вам выдал организатор. Он одноразовый для каждой номинации и нужен, чтобы никто не голосовал дважды.</p>
-      <input id="codeInput" type="text" inputmode="text" autocomplete="off" autocapitalize="characters"
-             spellcheck="false" maxlength="14" placeholder="XXXXX-XXXXX" required aria-label="Код участника">
+      <h2 id="codeTitle">Ваш код</h2>
+      <p>Код вам выдал организатор. Он нужен, чтобы никто не голосовал дважды.</p>
+      <input id="codeInput" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="14" placeholder="XXXXX-XXXXX" required aria-label="Код участника">
       <div class="actions">
         <button id="codeCancel" class="btn" type="button">Отмена</button>
         <button id="codeSubmit" class="btn primary" type="submit">Войти</button>
@@ -34,9 +75,10 @@
   </dialog>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-  <script src="js/config.js"></script>
-  <script src="js/db.js"></script>
-  <script src="js/utils.js"></script>
-  <script src="js/app.js"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/db.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="js/fx.js"></script>
 </body>
 </html>
