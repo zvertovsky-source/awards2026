@@ -14,41 +14,20 @@
 </head>
 <body>
   <!-- Многослойный мир: свечение горизонта, парящие острова, кристаллы. Слои двигаются с разной скоростью (parallax). -->
+  <div class="page-bg" aria-hidden="true"></div>
   <div class="world" aria-hidden="true">
-    <div class="layer hero-l" data-speed="1"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">
-      <defs>
-        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#141a3a"/><stop offset=".35" stop-color="#3b1d3c"/><stop offset=".62" stop-color="#b4401c"/><stop offset=".86" stop-color="#F47728"/><stop offset="1" stop-color="#7a1209"/></linearGradient>
-        <radialGradient id="sun" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFD27A"/><stop offset=".3" stop-color="#FF9B38" stop-opacity=".85"/><stop offset="1" stop-color="#F47728" stop-opacity="0"/></radialGradient>
-        <linearGradient id="cA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD27A"/><stop offset=".4" stop-color="#F47728"/><stop offset="1" stop-color="#7a1209"/></linearGradient>
-        <linearGradient id="cB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF9B38"/><stop offset=".6" stop-color="#C5351B"/><stop offset="1" stop-color="#2a0705"/></linearGradient>
-        <filter id="bl"><feGaussianBlur stdDeviation="22"/></filter>
-        <symbol id="cr" viewBox="0 0 100 200">
-          <polygon points="50,0 22,52 30,200 50,200" fill="url(#cB)"/><polygon points="50,0 78,48 70,200 50,200" fill="url(#cA)"/>
-          <polygon points="22,52 50,0 78,48 50,66" fill="#FFE2A8" opacity=".85"/><polygon points="50,66 78,48 70,200 50,200" fill="#000" opacity=".2"/>
-          <polygon points="50,0 56,60 50,200 44,60" fill="#fff" opacity=".18"/>
-        </symbol>
-      </defs>
-      <rect width="1600" height="900" fill="url(#sky)"/>
-      <g filter="url(#bl)" opacity=".6" fill="#E53B1E"><ellipse cx="260" cy="200" rx="330" ry="24"/><ellipse cx="1260" cy="160" rx="360" ry="28"/><ellipse cx="920" cy="300" rx="420" ry="20"/></g>
-      <ellipse class="gl" cx="800" cy="480" rx="540" ry="440" fill="url(#sun)"/>
-    </svg></div>
-    <div class="layer hero-l" data-speed=".93"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">
-      <path d="M0 400 L130 350 L210 385 L270 340 L350 470 L440 540 L520 620 L560 900 L0 900Z" fill="#160a08"/><path d="M0 400 L130 350 L210 385 L270 340 L350 470" fill="none" stroke="#E53B1E" stroke-width="3" opacity=".7"/>
-      <g transform="translate(1600 0) scale(-1 1)"><path d="M0 430 L120 380 L200 410 L280 370 L360 490 L450 560 L530 640 L570 900 L0 900Z" fill="#160a08"/><path d="M0 430 L120 380 L200 410 L280 370 L360 490" fill="none" stroke="#E53B1E" stroke-width="3" opacity=".7"/></g>
-      <use href="#cr" x="1380" y="640" width="46" height="110" transform="rotate(14 1400 700)"/><use href="#cr" x="170" y="660" width="40" height="95" transform="rotate(-12 190 700)"/>
-    </svg></div>
-    <div class="layer hero-l crys" data-speed=".88"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">
-      <use href="#cr" x="610" y="410" width="120" height="400" transform="rotate(-24 670 610)"/>
-      <use href="#cr" x="870" y="400" width="130" height="410" transform="rotate(22 935 605)"/>
-      <use href="#cr" x="470" y="520" width="90" height="280" transform="rotate(-38 515 660)"/>
-      <use href="#cr" x="1030" y="520" width="90" height="280" transform="rotate(36 1075 660)"/>
-      <use href="#cr" x="685" y="110" width="230" height="700"/>
-      <g fill="#FFB45A"><circle class="em" cx="540" cy="400" r="2.5"/><circle class="em d" cx="1090" cy="420" r="2"/><circle class="em" cx="800" cy="200" r="3"/></g>
-    </svg></div>
-    <div class="layer" data-speed=".22" data-fade><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">
-      <g class="fl"><path d="M0 330 L250 310 L330 380 L250 520 L170 640 L120 520 L0 450Z" fill="#14100d"/><path d="M0 330 L250 310 L290 350 L0 372Z" fill="#2d3a1b"/><use href="#cr" x="150" y="170" width="70" height="150" transform="rotate(-8 185 320)"/><use href="#cr" x="60" y="240" width="46" height="100"/></g>
-      <g class="fl b" transform="translate(1600 0) scale(-1 1)"><path d="M0 560 L230 540 L310 600 L240 720 L170 820 L110 720 L0 650Z" fill="#14100d"/><path d="M0 560 L230 540 L270 575 L0 592Z" fill="#2d3a1b"/><use href="#cr" x="120" y="410" width="60" height="135"/></g>
-    </svg></div>
+    <div class="layer hero-l" data-speed="1">
+      <img class="spr" src="img/hero-l.webp" alt="" style="left:-5vw;bottom:2vh;width:28vw">
+      <img class="spr" src="img/hero-r.webp" alt="" style="right:-4vw;bottom:0;width:24vw">
+      <img class="spr fl" src="img/shard-1.webp" alt="" style="left:22vw;top:38vh;width:5vw">
+      <img class="spr fl b" src="img/shard-2.webp" alt="" style="right:20vw;top:30vh;width:4vw">
+    </div>
+    <div class="layer" data-speed=".22" data-fade>
+      <img class="spr fl" src="img/island-l.webp" alt="" style="left:-9vw;top:14vh;width:24vw">
+      <img class="spr fl b" src="img/island-r.webp" alt="" style="right:-9vw;top:46vh;width:26vw">
+      <img class="spr fl" src="img/island-s.webp" alt="" style="left:1vw;top:72vh;width:13vw">
+      <img class="spr fl b" src="img/shard-3.webp" alt="" style="right:6vw;top:18vh;width:4vw">
+    </div>
   </div>
 
   <header class="topbar">
@@ -81,10 +60,10 @@
   </dialog>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-  <script src="js/config.js"></script>
-  <script src="js/db.js"></script>
-  <script src="js/utils.js"></script>
-  <script src="js/app.js"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/db.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/app.js"></script>
   <script src="js/fx.js"></script>
 </body>
 </html>

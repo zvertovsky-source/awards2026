@@ -188,3 +188,27 @@ body[data-route="res"] .nom-head::after{content:"2026";display:block;margin-top:
 /* Плавающая кнопка как в референсе */
 .cta{background:#0b0b0b;border:0;border-top:1px solid rgba(244,119,40,.5);border-bottom:1px solid rgba(244,119,40,.5);border-radius:18px 0 0 18px;flex-direction:column;gap:6px;box-shadow:0 0 30px rgba(244,119,40,.25)}
 @media (max-width:720px){.card.nom::before{width:130px;height:112px}.card.result::before{width:130px;height:130px}.hero h1{letter-spacing:.14em}.grid{gap:56px 12px;grid-template-columns:repeat(2,1fr)}}
+
+/* ===== Версия 3: настоящие картинки ===== */
+body{position:relative}
+.page-bg{position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(5,5,5,0) 0,rgba(5,5,5,0) 70vh,rgba(5,5,5,.72) 125vh,rgba(5,5,5,.8) 150vh,#050505 215vw),
+  url(../img/bg.webp) center calc(-47vw)/100% auto no-repeat,#050505}
+.layer.hero-l{-webkit-mask-image:none;mask-image:none}
+.world .spr{position:absolute;height:auto;max-width:none;user-select:none;filter:drop-shadow(0 0 30px rgba(244,119,40,.45))}
+.grid>.card:nth-child(10n+1),.results>.card:nth-child(10n+1){--em:url(../img/em-1.webp)}
+.grid>.card:nth-child(10n+2),.results>.card:nth-child(10n+2){--em:url(../img/em-2.webp)}
+.grid>.card:nth-child(10n+3),.results>.card:nth-child(10n+3){--em:url(../img/em-3.webp)}
+.grid>.card:nth-child(10n+4),.results>.card:nth-child(10n+4){--em:url(../img/em-4.webp)}
+.grid>.card:nth-child(10n+5),.results>.card:nth-child(10n+5){--em:url(../img/em-5.webp)}
+.grid>.card:nth-child(10n+6),.results>.card:nth-child(10n+6){--em:url(../img/em-6.webp)}
+.grid>.card:nth-child(10n+7),.results>.card:nth-child(10n+7){--em:url(../img/em-7.webp)}
+.grid>.card:nth-child(10n+8),.results>.card:nth-child(10n+8){--em:url(../img/em-8.webp)}
+.grid>.card:nth-child(10n+9),.results>.card:nth-child(10n+9){--em:url(../img/em-9.webp)}
+.grid>.card:nth-child(10n+10),.results>.card:nth-child(10n+0){--em:url(../img/em-10.webp)}
+.card.nom::before{width:min(230px,70%);height:190px;clip-path:none;background:center/contain no-repeat var(--em);filter:drop-shadow(0 0 22px rgba(244,119,40,.55))}
+.card.result::before{background:radial-gradient(circle,rgba(244,119,40,.4),transparent 65%),center/72% no-repeat var(--em)}
+.ticket-sec::before,.ticket-sec::after{clip-path:none;opacity:1;aspect-ratio:1;width:clamp(120px,22vw,320px);bottom:10px;transform:none;filter:drop-shadow(0 0 30px rgba(244,119,40,.5))}
+.ticket-sec::before{left:1%;background:center/contain no-repeat url(../img/tk-l.webp)}
+.ticket-sec::after{right:1%;background:center/contain no-repeat url(../img/tk-r.webp)}
+@media (max-width:720px){.world .spr{opacity:.6;width:22vw!important}.card.nom::before{height:130px}.ticket-sec::before,.ticket-sec::after{opacity:.7;width:34vw}}
